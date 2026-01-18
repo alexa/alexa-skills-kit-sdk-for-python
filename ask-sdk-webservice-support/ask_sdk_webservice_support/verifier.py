@@ -23,7 +23,7 @@ import six
 import warnings
 
 from dateutil import tz
-from datetime import datetime
+from datetime import datetime, UTC as dt_UTC
 from abc import ABCMeta, abstractmethod
 from ask_sdk_runtime.exceptions import AskSdkException
 from six.moves.urllib.parse import urlparse
@@ -372,9 +372,9 @@ class RequestVerifier(AbstractVerifier):
         :raises: :py:class:`VerificationException` if certificate is
             not valid
         """
-        now = datetime.utcnow()
-        if not (x509_cert.not_valid_before <= now <=
-                x509_cert.not_valid_after):
+        now = datetime.now(dt_UTC)
+        if not (x509_cert.not_valid_before_utc <= now <=
+                x509_cert.not_valid_after_utc):
             raise VerificationException("Signing Certificate expired")
 
         ext = x509_cert.extensions.get_extension_for_oid(
